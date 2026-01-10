@@ -1,26 +1,31 @@
 import Mouse from './mouse.js';
+import Ball from './ball.js';
 
 let canvas = document.getElementById('drawOnMe');
 let ctx = canvas.getContext('2d');
 let pos = new Mouse(canvas);
+let balls = [];
 
-function drawBall(x,y, radius){
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x,y, radius,0,2*Math.PI);
-  ctx.fillStyle = '#ff69B4';
-  ctx.fill();
-  ctx.closePath();
-  ctx.restore();
+let mouse = new Ball(0,0,30, 'pink');
+
+for(let i = 0; i < 200; i++){
+  balls.push(
+    new Ball(
+      Math.random()*600,
+      Math.random()*600
+    )
+  )
 }
-
-drawBall(100,100,10);
 
 function Render(){
   window.requestAnimationFrame(Render);
-  ctx.fillStyle = "rgba(255,255,255,0.4)";
-  ctx.fillRect(0,0,600,600);
-  drawBall(pos.x,pos.y,10);
+  ctx.clearRect(0,0,600,600);
+  mouse.setPos(pos.x,pos.y);
+  mouse.draw(ctx);
+
+  balls.forEach(ball => {
+    ball.draw(ctx);
+  });
 }
 
 Render();
