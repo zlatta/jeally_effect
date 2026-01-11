@@ -7,6 +7,7 @@ export default class Mouse {
   canvas.onmousemove = e => {
    this.x = e.clientX - rect.left;
    this.y = e.clientY - rect.top;
-   };
+    
+   }
   }
 }
